@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Facebook Pro - Dapatkan Komisi Harian!</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5; /* Light Facebook-like background */
+        }
+        .whatsapp-button {
+            background: linear-gradient(to right, #25D366, #128C7E); /* WhatsApp green gradient */
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .whatsapp-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.4);
+        }
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        .input-field {
+            border: 1px solid #dcdcdc;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 1rem;
+            width: 100%;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: #1877f2; /* Facebook blue */
+            box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.2);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+    <div class="container max-w-2xl mx-auto card p-8 md:p-10 text-gray-800">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-[#1877f2] mb-3">
+                Facebook Pro
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-600 font-semibold leading-tight">
+                Dapatkan <span class="text-green-600">Komisi Harian</span> dan Mulai Cuan Sekarang!
+            </p>
+        </header>
+
+        <section class="mb-8 text-center bg-blue-50 p-6 rounded-lg">
+            <h2 class="text-2xl font-bold text-[#1877f2] mb-4">
+                Mengapa Bergabung dengan Facebook Pro?
+            </h2>
+            <ul class="list-disc list-inside text-left mx-auto max-w-md space-y-2 text-lg">
+                <li><span class="font-bold">Komisi Harian:</span> Dapatkan penghasilan setiap hari tanpa tunda.</li>
+                <li><span class="font-bold">Mudah & Cepat:</span> Proses pendaftaran simpel, langsung aktif.</li>
+                <li><span class="font-bold">Fleksibel:</span> Bekerja dari mana saja, kapan saja sesuai kenyamanan Anda.</li>
+                <li><span class="font-bold">Dukungan Penuh:</span> Tim siap membantu Anda kapan pun dibutuhkan.</li>
+            </ul>
+        </section>
+
+        <section class="mb-8">
+            <h2 class="text-3xl font-bold text-center mb-6">Formulir Pendaftaran</h2>
+            <form id="registrationForm" class="space-y-5">
+                <div>
+                    <label for="namaLengkap" class="block text-lg font-medium text-gray-700 mb-2">Nama Lengkap</label>
+                    <input type="text" id="namaLengkap" name="namaLengkap" class="input-field" placeholder="Masukkan nama lengkap Anda" required>
+                </div>
+                <div>
+                    <label for="usia" class="block text-lg font-medium text-gray-700 mb-2">Usia</label>
+                    <input type="number" id="usia" name="usia" class="input-field" placeholder="Usia Anda (contoh: 25)" required min="18">
+                </div>
+                <div>
+                    <label for="pekerjaan" class="block text-lg font-medium text-gray-700 mb-2">Pekerjaan Saat Ini</label>
+                    <input type="text" id="pekerjaan" name="pekerjaan" class="input-field" placeholder="Contoh: Karyawan Swasta, Mahasiswa" required>
+                </div>
+                <div>
+                    <label for="namaBank" class="block text-lg font-medium text-gray-700 mb-2">Nama Bank</label>
+                    <input type="text" id="namaBank" name="namaBank" class="input-field" placeholder="Contoh: BCA, Mandiri, BRI" required>
+                </div>
+                <div>
+                    <label for="nomorWhatsApp" class="block text-lg font-medium text-gray-700 mb-2">Nomor WhatsApp</label>
+                    <input type="tel" id="nomorWhatsApp" name="nomorWhatsApp" class="input-field" placeholder="Contoh: 6281234567890 (tanpa +)" required pattern="[0-9]{9,15}">
+                    <p class="text-sm text-gray-500 mt-1">Gunakan format angka saja, diawali dengan kode negara (misal: 62 untuk Indonesia).</p>
+                </div>
+                <button type="submit" class="whatsapp-button w-full text-white font-bold py-3 px-6 rounded-full text-xl shadow-lg hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-green-300">
+                    Daftar Sekarang!
+                </button>
+            </form>
+        </section>
+
+        <footer class="text-center text-gray-500 text-sm mt-8">
+            <p>&copy; 2025 Facebook Pro. Semua hak dilindungi.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Mencegah form submit secara default
+
+            const namaLengkap = document.getElementById('namaLengkap').value;
+            const usia = document.getElementById('usia').value;
+            const pekerjaan = document.getElementById('pekerjaan').value;
+            const namaBank = document.getElementById('namaBank').value;
+            const nomorWhatsApp = document.getElementById('nomorWhatsApp').value;
+
+            // Validasi sederhana
+            if (!namaLengkap || !usia || !pekerjaan || !namaBank || !nomorWhatsApp) {
+                alert('Harap lengkapi semua kolom pendaftaran!');
+                return;
+            }
+
+            // Ganti 'NOMOR_WHATSAPP_ADMIN_ANDA' dengan nomor WhatsApp yang akan menerima pesan.
+            // Pastikan formatnya adalah kode negara diikuti nomor (misal: 6281234567890) tanpa '+'
+            const adminWhatsAppNumber = '6282183092813'; // <-- GANTI DENGAN NOMOR WHATSAPP ANDA
+
+            const message = `Halo, saya ingin mendaftar Facebook Pro.\n\n` +
+                            `Nama Lengkap: ${namaLengkap}\n` +
+                            `Usia: ${usia}\n` +
+                            `Pekerjaan Saat Ini: ${pekerjaan}\n` +
+                            `Nama Bank: ${namaBank}\n` +
+                            `Nomor WhatsApp: ${nomorWhatsApp}\n\n` +
+                            `Mohon diproses, terima kasih.`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${adminWhatsAppNumber}?text=${encodedMessage}`;
+
+            window.open(whatsappUrl, '_blank'); // Membuka link WhatsApp di tab baru
+        });
+    </script>
+</body>
+</html>
